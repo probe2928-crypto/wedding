@@ -462,10 +462,12 @@ $('#syncBtn').onclick=()=>{const s=$('#sheet');
  <label class="mono" for="f_tok">GitHub 토큰</label><input id="f_tok" type="password" value="${esc(token())}" placeholder="github_pat_...">
  <div class="btns"><div></div><div style="display:flex;gap:8px"><button class="btn" id="f_x">닫기</button><button class="btn k" id="f_ok">저장</button></div></div>`;
  $('#modal').classList.add('on');$('#f_x').onclick=close;
+ if(token()){const b=document.createElement('button');b.type='button';b.className='btn k';b.style.cssText='width:100%;margin-top:18px;background:#FF6F91;border-color:#FF6F91';b.textContent='💌 세라 폰 연결 링크 복사';b.onclick=async()=>{const u=location.origin+location.pathname+'#connect='+encodeURIComponent(token());let ok=false;try{await navigator.clipboard.writeText(u);ok=true}catch(e){}if(ok){toast('링크 복사됨! 카톡으로 세라한테 보내주세요')}else{const ta=document.createElement('textarea');ta.value=u;ta.style.cssText='width:100%;margin-top:10px;font-size:12px';b.after(ta);ta.select();toast('아래 링크를 길게 눌러 복사해서 보내주세요')}};$('#f_tok').after(b)}
  $('#f_ok').onclick=async()=>{ls.set('wed_repo',$('#f_repo').value.trim());ls.set('wed_token',$('#f_tok').value.trim());close();sha=null;
   if(ls.get('wed_dirty')==='1')await save('기기에 있던 수정 올리기');else{await load();render(false);toast('공유 저장이 켜졌어요')}updSync()};
 };
 
+if(location.hash.startsWith('#connect=')){const t=decodeURIComponent(location.hash.slice(9));ls.set('wed_token',t);ls.set('wed_repo',DEFAULT_REPO);ls.set('wed_in','1');const g=document.getElementById('gate');if(g)g.remove();history.replaceState(null,'',location.pathname);setTimeout(()=>toast('연결 완료! 이제 준준이랑 같은 화면이에요 💕'),900)}
 (async()=>{const h=location.hash.slice(1);if(CATS.some(c=>c.id===h))cur=h;await load();render(false);updSync()})();
 window.addEventListener('focus',async()=>{if(ls.get('wed_dirty')!=='1'&&!$('#modal').classList.contains('on')){await load();render(false)}});
 }
