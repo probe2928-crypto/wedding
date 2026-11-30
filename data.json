@@ -1,5 +1,5 @@
 {
-  "updated": "2026. 11. 30. 오후 4:57:20",
+  "updated": "2026. 11. 30. 오후 5:16:50",
   "items": [
     {
       "id": "dress",
@@ -40,16 +40,6 @@
       "status": "research",
       "who": "세라",
       "memo": "리서치 후 구매하면 끝"
-    },
-    {
-      "id": "snap",
-      "cat": "bride",
-      "title": "본식 촬영",
-      "vendor": "미엘라 메멘토",
-      "price": 0,
-      "status": "half",
-      "who": "같이",
-      "memo": "50% 결제 완료 · 잔금 남음"
     },
     {
       "id": "outdoor",
