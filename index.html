@@ -242,6 +242,10 @@ footer{border-top:2px dashed var(--deep)}
 .chips .w{border-radius:999px;border-color:var(--rule)}
 .toast{border-radius:999px;background:var(--ink)}
 @media(max-width:720px){.facts{grid-template-columns:1fr}.facts>div{flex-direction:row;align-items:center;justify-content:space-between}.facts span{text-align:right}.chap{border-radius:0 0 30px 30px}}
+.row .m,.tl p{white-space:pre-line}
+.chap .ph img{aspect-ratio:auto!important;height:auto;max-height:78vh;object-fit:contain}
+.row .date{display:inline-block;font:700 12.5px var(--sans);color:var(--seal);background:#FFE1EA;border-radius:999px;padding:3px 10px;margin-top:8px}
+.sheet input[type=date]{min-height:46px}
 </style>
 </head>
 <body>
@@ -310,6 +314,9 @@ const ls={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k
 const repo=()=>ls.get('wed_repo')||DEFAULT_REPO, token=()=>ls.get('wed_token')||'';
 const pick=a=>a[Math.floor(Math.random()*a.length)];
 const pad=n=>String(n).padStart(2,'0');
+const fmtD=s=>{const x=new Date(s+'T00:00:00');return isNaN(x)?s:x.getFullYear()+'.'+pad(x.getMonth()+1)+'.'+pad(x.getDate())+' ('+'일월화수목금토'[x.getDay()]+')'};
+const TLKEY={'사진 나오면':'2026-12-20','03 · 중순':'2027-03-15','~ 04':'2027-04-15'};
+const tlList=evs=>{const a=DATA.items.filter(i=>i.date).map(i=>({k:i.date,e:[fmtD(i.date),esc(i.title),[STATUS[i.status],i.vendor,i.memo].filter(Boolean).map(esc).join(' · ')]}));const b=evs.filter(e=>TLKEY[e[0]]).map(e=>({k:TLKEY[e[0]],e}));return a.concat(b).sort((x,y)=>x.k.localeCompare(y.k)).map(x=>x.e)};
 function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2400)}
 const days=()=>Math.ceil((WEDDING-new Date())/864e5);
 
@@ -353,7 +360,7 @@ document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g
 
 function row(it,i){return `<div class="row ${DONE.includes(it.status)?'done':''}" data-id="${esc(it.id)}">
  <div class="no">${pad(i+1)}</div>
- <div><h3>${esc(it.title)}</h3>${it.vendor?`<div class="v">${esc(it.vendor)}</div>`:''}${it.memo?`<div class="m">${esc(it.memo)}</div>`:''}
+ <div><h3>${esc(it.title)}</h3>${it.vendor?`<div class="v">${esc(it.vendor)}</div>`:''}${it.memo?`<div class="m">${esc(it.memo)}</div>`:''}${it.date?`<div class="date">📅 ${fmtD(it.date)}</div>`:''}
   <div class="info"><span class="who">${esc(it.who)}</span>${CATS.find(c=>c.id===it.cat&&cur==='home')?`<span>· ${CATS.find(c=>c.id===it.cat).name}</span>`:''}</div></div>
  <div class="r"><select class="st s-${esc(it.status)}" data-id="${esc(it.id)}" aria-label="진행 상태">${Object.entries(STATUS).map(([k,v])=>`<option value="${k}" ${k===it.status?'selected':''}>${v}</option>`).join('')}</select>${it.price?`<span class="price">${won(it.price)}</span>`:''}</div></div>`}
 
@@ -402,7 +409,7 @@ function render(scroll){
   </div></section>`;
   if(c.id==='time'){
    const evs=[['12.08 TUE 12:00','야외 촬영','12시 미용실 헤어·메이크업 → 3시부터 선유도. 드레스 구매 완료, 정장은 준준이 챙김'],['사진 나오면','청첩장 제작','클라우드 · 종이 인쇄 + 모바일 청첩장'],['01.16 SAT','상견례','여의도 쪽'],['03 · 중순','신랑 예복 예약','3월 중 예약 가능'],['~ 04','MC · 축가 · 2부 확정','MC와 2부 순서 협의, 치킨 퀴즈 10문제 완성'],['05.15 SAT 10:00','신부 메이크업 샵 도착','김활란 · 13:00 샵 아웃']];
-   h+=`<section class="wrap sec tl"><div class="rows">${evs.map(e=>`<div class="ev"><div class="d">${e[0]}</div><div><h3>${e[1]}</h3><p>${e[2]}</p></div></div>`).join('')}
+   h+=`<section class="wrap sec tl"><div class="rows">${tlList(evs).map(e=>`<div class="ev"><div class="d">${e[0]}</div><div><h3>${e[1]}</h3><p>${e[2]}</p></div></div>`).join('')}
     <div class="ev fin"><div class="d">2027.05.15 SAT</div><div><h3>준준 ♥ 세라 결혼식</h3><p>그동안 고생한 우리에게 박수.</p></div></div></div></section>`;
   } else if(c.id==='album'){
    h+=`<section class="wrap sec"><div class="gal">${ALBUM.map(([f,t])=>`<figure><img src="img/${f}.jpg" loading="lazy" alt=""><figcaption>${t}</figcaption></figure>`).join('')}
@@ -439,6 +446,7 @@ function edit(id,cat){
  <label class="mono">진행 상태</label><div class="chips" id="f_st">${Object.entries(STATUS).map(([k,v])=>`<button type="button" class="st s-${k} ${k===it.status?'on':''}" data-v="${k}">${v}</button>`).join('')}</div>
  <label class="mono">담당</label><div class="chips" id="f_who">${WHO.map(w=>`<button type="button" class="w ${w===it.who?'on':''}" data-v="${w}">${w}</button>`).join('')}</div>
  <label class="mono" for="f_price">금액 (원)</label><input id="f_price" inputmode="numeric" value="${it.price||''}" placeholder="0">
+ <label class="mono" for="f_date">날짜 · 일정 (선택하면 일정 탭에 자동으로 들어가요)</label><input id="f_date" type="date" value="${esc(it.date||'')}">
  <label class="mono" for="f_memo">메모</label><textarea id="f_memo">${esc(it.memo)}</textarea>
  <div class="btns"><div>${id?'<button class="btn" id="f_del" style="border-color:var(--seal);color:var(--seal)">삭제</button>':''}</div><div style="display:flex;gap:8px"><button class="btn" id="f_x">닫기</button><button class="btn k" id="f_ok">저장</button></div></div>`;
  let st=it.status,who=it.who;
@@ -446,7 +454,7 @@ function edit(id,cat){
  s.querySelectorAll('#f_who button').forEach(b=>b.onclick=()=>{who=b.dataset.v;s.querySelectorAll('#f_who button').forEach(x=>x.classList.toggle('on',x===b))});
  $('#modal').classList.add('on');$('#f_x').onclick=close;
  $('#f_ok').onclick=()=>{const t=$('#f_title').value.trim();if(!t){toast('항목 이름을 적어주세요');return}
-  Object.assign(it,{title:t,cat:$('#f_cat').value,vendor:$('#f_vendor').value.trim(),price:+($('#f_price').value.replace(/\D/g,''))||0,status:st,who,memo:$('#f_memo').value.trim()});
+  Object.assign(it,{title:t,cat:$('#f_cat').value,vendor:$('#f_vendor').value.trim(),price:+($('#f_price').value.replace(/\D/g,''))||0,status:st,who,memo:$('#f_memo').value.trim(),date:$('#f_date').value});
   if(!id)DATA.items.push(it);close();save(`${t} ${id?'수정':'추가'}`)};
  if(id)$('#f_del').onclick=e=>{const b=e.currentTarget;if(!b.dataset.sure){b.dataset.sure=1;b.textContent='정말 지울까요?';return}DATA.items=DATA.items.filter(x=>x.id!==id);close();save(`${it.title} 삭제`)};
 }
