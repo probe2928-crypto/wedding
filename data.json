@@ -1,5 +1,5 @@
 {
-  "updated": "2026. 11. 30. 오후 9:31:01",
+  "updated": "2026. 11. 30. 오후 9:31:57",
   "items": [
     {
       "id": "dress",
@@ -27,10 +27,11 @@
       "cat": "bride",
       "title": "2부 드레스",
       "vendor": "",
-      "price": 0,
+      "price": 200000,
       "status": "research",
       "who": "준준",
-      "memo": "귀여운 스타일로 리서치 중"
+      "memo": "귀여운 스타일로 리서치 중",
+      "date": ""
     },
     {
       "id": "bouquet",
