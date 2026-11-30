@@ -1,42 +1,248 @@
 {
-  "updated": "2026-11-30",
+  "updated": "2026. 11. 30. 오후 4:24:44",
   "items": [
-    {"id":"dress","cat":"bride","title":"본식 드레스","vendor":"포마이시스 · 리본드레스","price":470000,"status":"paid","who":"세라","memo":"완납! 리본 드레스 🎀"},
-    {"id":"makeup","cat":"bride","title":"신부 헤어·메이크업","vendor":"김활란","price":535000,"status":"paid","who":"세라","memo":"당일 10시 샵 도착 → 1시 샵 아웃"},
-    {"id":"dress2","cat":"bride","title":"2부 드레스","vendor":"","price":0,"status":"research","who":"준준","memo":"귀여운 스타일로 리서치 중"},
-    {"id":"bouquet","cat":"bride","title":"부케","vendor":"","price":0,"status":"research","who":"세라","memo":"리서치 후 구매하면 끝"},
-
-    {"id":"snap","cat":"photo","title":"본식 촬영","vendor":"미엘라 메멘토","price":0,"status":"half","who":"같이","memo":"50% 결제 완료 · 잔금 남음"},
-    {"id":"outdoor","cat":"photo","title":"야외 촬영 (선유도)","vendor":"선유도공원","price":0,"status":"booked","who":"같이","memo":"12/8(화) 12시 미용실 헤어·메이크업 → 3시부터 선유도 촬영 · 드레스 구매 완료 · 정장은 준준이 챙김"},
-
-    {"id":"suit","cat":"outfit","title":"신랑 예복","vendor":"","price":0,"status":"todo","who":"준준","memo":"3월 중 예약 가능"},
-    {"id":"hanbok","cat":"outfit","title":"혼주 한복","vendor":"","price":0,"status":"ready","who":"세라","memo":"예약 준비 중"},
-    {"id":"pmakeup","cat":"outfit","title":"혼주 메이크업","vendor":"마포 / 여의도","price":0,"status":"ready","who":"세라","memo":"마포·여의도 쪽으로 예약"},
-    {"id":"family","cat":"outfit","title":"가족 옷 (언니·누나)","vendor":"","price":0,"status":"done","who":"같이","memo":"원피스 입는다고 함"},
-
-    {"id":"mc","cat":"party","title":"사회자(MC) 구하기","vendor":"","price":0,"status":"todo","who":"같이","memo":""},
-    {"id":"singer","cat":"party","title":"축가 가수 구하기","vendor":"","price":0,"status":"todo","who":"같이","memo":""},
-    {"id":"order2","cat":"party","title":"2부 순서 짜기","vendor":"MC와 협의","price":0,"status":"todo","who":"같이","memo":"MC 정해지면 같이 순서 협의"},
-    {"id":"chicken","cat":"party","title":"레크리에이션 · 치킨 10마리 퀴즈","vendor":"","price":0,"status":"todo","who":"같이","memo":"퀴즈 10개 맞히면 치킨 한 마리씩 🍗 (아래 퀴즈 칸에서 작성)"},
-
-    {"id":"starria","cat":"help","title":"스타리아 2대 (숨고)","vendor":"숨고 · 렌탈 포함","price":0,"status":"ready","who":"준준","memo":"결혼식장 주차장으로"},
-    {"id":"helper","cat":"help","title":"헬퍼 이모님","vendor":"","price":300000,"status":"booked","who":"세라","memo":"연결 완료 · 예식 당일 현금 30만원 지급"},
-    {"id":"meet","cat":"help","title":"상견례","vendor":"여의도","price":0,"status":"ready","who":"같이","memo":"1/16(토) 여의도 쪽"},
-
-    {"id":"card","cat":"card","title":"청첩장 (종이 인쇄)","vendor":"클라우드","price":0,"status":"todo","who":"같이","memo":"야외 촬영 사진 나오면 제작"},
-    {"id":"mcard","cat":"card","title":"모바일 청첩장","vendor":"클라우드","price":0,"status":"todo","who":"같이","memo":"야외 촬영 사진 나오면 제작"}
+    {
+      "id": "dress",
+      "cat": "bride",
+      "title": "본식 드레스",
+      "vendor": "포마이시스 · 리본드레스",
+      "price": 470000,
+      "status": "paid",
+      "who": "세라",
+      "memo": "완납! 리본 드레스 🎀"
+    },
+    {
+      "id": "makeup",
+      "cat": "bride",
+      "title": "신부 헤어·메이크업",
+      "vendor": "김활란",
+      "price": 535000,
+      "status": "paid",
+      "who": "세라",
+      "memo": "당일 10시 샵 도착 → 1시 샵 아웃"
+    },
+    {
+      "id": "dress2",
+      "cat": "bride",
+      "title": "2부 드레스",
+      "vendor": "",
+      "price": 0,
+      "status": "research",
+      "who": "준준",
+      "memo": "귀여운 스타일로 리서치 중"
+    },
+    {
+      "id": "bouquet",
+      "cat": "bride",
+      "title": "부케",
+      "vendor": "",
+      "price": 0,
+      "status": "research",
+      "who": "세라",
+      "memo": "리서치 후 구매하면 끝"
+    },
+    {
+      "id": "snap",
+      "cat": "photo",
+      "title": "본식 촬영",
+      "vendor": "미엘라 메멘토",
+      "price": 0,
+      "status": "half",
+      "who": "같이",
+      "memo": "50% 결제 완료 · 잔금 남음"
+    },
+    {
+      "id": "outdoor",
+      "cat": "photo",
+      "title": "야외 촬영 (선유도)",
+      "vendor": "선유도공원",
+      "price": 0,
+      "status": "booked",
+      "who": "같이",
+      "memo": "12/8(화) 12시 미용실 헤어·메이크업 → 3시부터 선유도 촬영 · 드레스 구매 완료 · 정장은 준준이 챙김"
+    },
+    {
+      "id": "suit",
+      "cat": "outfit",
+      "title": "신랑 예복",
+      "vendor": "",
+      "price": 0,
+      "status": "todo",
+      "who": "준준",
+      "memo": "3월 중 예약 가능"
+    },
+    {
+      "id": "hanbok",
+      "cat": "outfit",
+      "title": "혼주 한복",
+      "vendor": "",
+      "price": 0,
+      "status": "ready",
+      "who": "세라",
+      "memo": "예약 준비 중"
+    },
+    {
+      "id": "pmakeup",
+      "cat": "outfit",
+      "title": "혼주 메이크업",
+      "vendor": "마포 / 여의도",
+      "price": 0,
+      "status": "ready",
+      "who": "세라",
+      "memo": "마포·여의도 쪽으로 예약"
+    },
+    {
+      "id": "family",
+      "cat": "outfit",
+      "title": "가족 옷 (언니·누나)",
+      "vendor": "",
+      "price": 0,
+      "status": "done",
+      "who": "같이",
+      "memo": "원피스 입는다고 함"
+    },
+    {
+      "id": "mc",
+      "cat": "party",
+      "title": "사회자(MC) 구하기",
+      "vendor": "",
+      "price": 0,
+      "status": "todo",
+      "who": "같이",
+      "memo": ""
+    },
+    {
+      "id": "singer",
+      "cat": "party",
+      "title": "축가 가수 구하기",
+      "vendor": "",
+      "price": 0,
+      "status": "todo",
+      "who": "같이",
+      "memo": ""
+    },
+    {
+      "id": "order2",
+      "cat": "party",
+      "title": "2부 순서 짜기",
+      "vendor": "MC와 협의",
+      "price": 0,
+      "status": "todo",
+      "who": "같이",
+      "memo": "MC 정해지면 같이 순서 협의"
+    },
+    {
+      "id": "chicken",
+      "cat": "party",
+      "title": "레크리에이션 · 치킨 10마리 퀴즈",
+      "vendor": "",
+      "price": 0,
+      "status": "todo",
+      "who": "같이",
+      "memo": "퀴즈 10개 맞히면 치킨 한 마리씩 🍗 (아래 퀴즈 칸에서 작성)"
+    },
+    {
+      "id": "starria",
+      "cat": "help",
+      "title": "스타리아 2대 (숨고)",
+      "vendor": "숨고 · 렌탈 포함",
+      "price": 0,
+      "status": "ready",
+      "who": "준준",
+      "memo": "결혼식장 주차장으로"
+    },
+    {
+      "id": "helper",
+      "cat": "help",
+      "title": "헬퍼 이모님",
+      "vendor": "",
+      "price": 300000,
+      "status": "booked",
+      "who": "세라",
+      "memo": "연결 완료 · 예식 당일 현금 30만원 지급"
+    },
+    {
+      "id": "meet",
+      "cat": "help",
+      "title": "상견례",
+      "vendor": "여의도",
+      "price": 0,
+      "status": "ready",
+      "who": "같이",
+      "memo": "1/16(토) 여의도 쪽"
+    },
+    {
+      "id": "card",
+      "cat": "card",
+      "title": "청첩장 (종이 인쇄)",
+      "vendor": "클라우드",
+      "price": 0,
+      "status": "todo",
+      "who": "같이",
+      "memo": "야외 촬영 사진 나오면 제작"
+    },
+    {
+      "id": "mcard",
+      "cat": "card",
+      "title": "모바일 청첩장",
+      "vendor": "클라우드",
+      "price": 0,
+      "status": "todo",
+      "who": "같이",
+      "memo": "야외 촬영 사진 나오면 제작"
+    },
+    {
+      "id": "i1796023462685",
+      "cat": "bride",
+      "title": "구두 / 머리장식 / 베일",
+      "vendor": "",
+      "price": 0,
+      "status": "todo",
+      "who": "세라",
+      "memo": ""
+    }
   ],
   "quiz": [
-    {"q":"우리가 제일 좋아하는 음식은?","a":""},
-    {"q":"둘이 처음 만난 곳은?","a":""},
-    {"q":"같이 간 첫 여행지는?","a":""},
-    {"q":"둘이 같이 하는 취미는?","a":""},
-    {"q":"누가 먼저 좋아한다고 했을까?","a":""},
-    {"q":"신랑이 신부를 부르는 애칭은?","a":""},
-    {"q":"신부가 제일 좋아하는 간식은?","a":""},
-    {"q":"둘이 제일 자주 가는 데이트 장소는?","a":""},
-    {"q":"싸우면 먼저 사과하는 사람은?","a":""},
-    {"q":"신혼여행지는 어디?","a":""}
+    {
+      "q": "우리가 제일 좋아하는 음식은?",
+      "a": ""
+    },
+    {
+      "q": "둘이 처음 만난 곳은?",
+      "a": ""
+    },
+    {
+      "q": "같이 간 첫 여행지는?",
+      "a": ""
+    },
+    {
+      "q": "둘이 같이 하는 취미는?",
+      "a": ""
+    },
+    {
+      "q": "누가 먼저 좋아한다고 했을까?",
+      "a": ""
+    },
+    {
+      "q": "신랑이 신부를 부르는 애칭은?",
+      "a": ""
+    },
+    {
+      "q": "신부가 제일 좋아하는 간식은?",
+      "a": ""
+    },
+    {
+      "q": "둘이 제일 자주 가는 데이트 장소는?",
+      "a": ""
+    },
+    {
+      "q": "싸우면 먼저 사과하는 사람은?",
+      "a": ""
+    },
+    {
+      "q": "신혼여행지는 어디?",
+      "a": ""
+    }
   ],
   "media": []
 }
