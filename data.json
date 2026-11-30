@@ -1,5 +1,5 @@
 {
-  "updated": "2026. 11. 30. 오후 9:28:56",
+  "updated": "2026. 11. 30. 오후 9:29:34",
   "items": [
     {
       "id": "dress",
@@ -58,10 +58,11 @@
       "cat": "outfit",
       "title": "신랑 예복",
       "vendor": "",
-      "price": 0,
+      "price": 500000,
       "status": "todo",
       "who": "준준",
-      "memo": "3월 중 예약 가능"
+      "memo": "3월 중 예약 가능",
+      "date": ""
     },
     {
       "id": "hanbok",
