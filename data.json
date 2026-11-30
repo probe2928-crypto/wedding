@@ -1,5 +1,5 @@
 {
-  "updated": "2026. 11. 30. 오후 4:34:51",
+  "updated": "2026. 11. 30. 오후 4:35:24",
   "items": [
     {
       "id": "dress",
@@ -126,10 +126,10 @@
       "cat": "party",
       "title": "2부 순서 짜기",
       "vendor": "MC와 협의",
-      "price": 0,
+      "price": 30000,
       "status": "todo",
       "who": "같이",
-      "memo": "MC 정해지면 같이 순서 협의"
+      "memo": "MC 정해지면 같이 순서 협의\n행사 필요한 파티 바구니 등등 \n물건 사기"
     },
     {
       "id": "chicken",
