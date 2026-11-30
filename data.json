@@ -1,5 +1,5 @@
 {
-  "updated": "2026. 11. 30. 오후 4:34:47",
+  "updated": "2026. 11. 30. 오후 4:34:51",
   "items": [
     {
       "id": "dress",
@@ -116,7 +116,7 @@
       "cat": "party",
       "title": "축가 가수 구하기",
       "vendor": "",
-      "price": 0,
+      "price": 200000,
       "status": "todo",
       "who": "같이",
       "memo": ""
