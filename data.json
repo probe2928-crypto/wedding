@@ -1,5 +1,5 @@
 {
-  "updated": "2026. 12. 1. 오전 9:44:02",
+  "updated": "2026. 12. 2. 오전 8:45:20",
   "items": [
     {
       "id": "dress",
@@ -197,9 +197,9 @@
       "title": "구두 / 머리장식 / 베일",
       "vendor": "",
       "price": 100000,
-      "status": "todo",
+      "status": "paid",
       "who": "세라",
-      "memo": "",
+      "memo": "구매완료",
       "date": ""
     },
     {
