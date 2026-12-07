@@ -1,5 +1,5 @@
 {
-  "updated": "2026. 12. 2. 오후 11:38:30",
+  "updated": "2026. 12. 7. 오후 9:17:53",
   "items": [
     {
       "id": "dress",
@@ -104,7 +104,7 @@
       "title": "사회자(MC) 구하기",
       "vendor": "",
       "price": 200000,
-      "status": "todo",
+      "status": "half",
       "who": "같이",
       "memo": "",
       "date": "2027-03-01"
