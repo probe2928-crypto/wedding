@@ -1,5 +1,5 @@
 {
-  "updated": "2026. 12. 8. 오후 7:29:12",
+  "updated": "2026. 12. 8. 오후 7:29:38",
   "items": [
     {
       "id": "dress",
@@ -101,9 +101,10 @@
       "title": "사회자(MC) 구하기",
       "vendor": "",
       "price": 200000,
-      "status": "todo",
+      "status": "booked",
       "who": "같이",
-      "memo": ""
+      "memo": "숨고에서 구함",
+      "date": ""
     },
     {
       "id": "singer",
