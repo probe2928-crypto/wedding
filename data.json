@@ -1,5 +1,5 @@
 {
-  "updated": "2026. 12. 8. 오후 7:28:02",
+  "updated": "2026. 12. 8. 오후 7:28:57",
   "items": [
     {
       "id": "dress",
@@ -38,9 +38,10 @@
       "title": "부케",
       "vendor": "",
       "price": 0,
-      "status": "research",
+      "status": "done",
       "who": "세라",
-      "memo": "리서치 후 구매하면 끝"
+      "memo": "리서치 후 구매하면 끝 \n생화 - 당일날 퀵으로 결혼식장으로 옴(꽃집 예약)",
+      "date": ""
     },
     {
       "id": "outdoor",
