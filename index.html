@@ -389,7 +389,7 @@ const COVERS=[
  {img:'img/c_crab.webp',word:'MAY 15',cap:'꽃게처럼 꼭 붙어 다니기',k:'COVER · 03 / 03'},
 ];
 const HOME_Q=['결혼은 평생 같이 메뉴 고를 사람을 정하는 일.','사랑은 서로를 보는 게 아니라 같은 방향을 보는 것. 주로 치킨집 방향.','오늘의 다툼은 내일 웨딩 영상의 비하인드가 된다.','행복은 크기보다 빈도. 그러니까 자주 웃기.','둘이 하면 결혼 준비도 데이트.','"평생 내 편" 계약일, 2027년 5월 15일.'];
-const ALBUM=[['forest','숲길 산책'],['airport2','공항 데이트'],['night','반짝이던 밤'],['palace','고궁 나들이'],['hike','같이 걷는 길'],['bbq','먹방 담당'],['river','한강 노을'],['rings','우리 반지'],['car','드라이브'],['airport1','출국 전'],['crab','꽃게 머리띠'],['bride','세라']];
+const ALBUM=[['st01.svg','우리 둘 첫 컷 💍'],['st02.svg','빨간 장미 들고'],['st03.svg','세라 단독컷 💜'],['st04.svg','둘이 나란히'],['st05.svg','준준 단독컷 🤍'],['st06.svg','뽀뽀 직전 😙'],['st07.svg','베일 씌워주기'],['st08.svg','올려다보는 세라'],['st09.svg','뒤에서 꼭 ♡'],['forest','숲길 산책'],['airport2','공항 데이트'],['night','반짝이던 밤'],['palace','고궁 나들이'],['hike','같이 걷는 길'],['bbq','먹방 담당'],['river','한강 노을'],['rings','우리 반지'],['car','드라이브'],['airport1','출국 전'],['crab','꽃게 머리띠'],['bride','세라']];
 
 let DATA=null,cur='home',sha=null,coverT=null;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
@@ -494,7 +494,7 @@ ${filmSec()}
    <div class="videos">${VIDS.map(v=>`<div class="vcard"><span class="tape"></span><span class="snd">🔇</span><video src="img/${v[0]}.mp4" poster="img/${v[0]}.jpg" autoplay muted loop playsinline preload="metadata"></video><p>${v[1]}</p></div>`).join('')}</div></section>
 ${zooSec()}
   <section class="wrap sec"><div class="mono">Album · 사진첩</div><h2>같이 걸어온 장면들</h2>
-   <div class="gal">${ALBUM.slice(0,5).map(([f,t])=>`<figure><img src="img/${f}.jpg" loading="lazy" alt=""><figcaption>${t}</figcaption></figure>`).join('')}</div>
+   <div class="gal">${ALBUM.slice(0,5).map(([f,t])=>`<figure><img src="img/${f.includes('.')?f:f+'.jpg'}" loading="lazy" alt=""><figcaption>${t}</figcaption></figure>`).join('')}</div>
    <div class="btns"><button class="btn" data-go="album">사진 더 보기 →</button></div></section>`;
  } else {
   h=`<section class="chap"><div class="wrap grid">
@@ -508,7 +508,7 @@ ${zooSec()}
    h+=`<section class="wrap sec tl"><div class="rows">${tlList(evs).map(e=>`<div class="ev"><div class="d">${e[0]}</div><div><h3>${e[1]}</h3><p>${e[2]}</p></div></div>`).join('')}
     <div class="ev fin"><div class="d">2027.05.15 SAT</div><div><h3>준준 ♥ 세라 결혼식</h3><p>그동안 고생한 우리에게 박수.</p></div></div></div></section>`;
   } else if(c.id==='album'){
-   h+=`<section class="wrap sec"><div class="gal">${ALBUM.map(([f,t])=>`<figure><img src="img/${f}.jpg" loading="lazy" alt=""><figcaption>${t}</figcaption></figure>`).join('')}
+   h+=`<section class="wrap sec"><div class="gal">${ALBUM.map(([f,t])=>`<figure><img src="img/${f.includes('.')?f:f+'.jpg'}" loading="lazy" alt=""><figcaption>${t}</figcaption></figure>`).join('')}
     ${(DATA.media||[]).map(m=>`<figure>${/\.(mp4|mov|webm)$/i.test(m.src)?`<video src="${esc(m.src)}" muted loop playsinline autoplay></video>`:`<img src="${esc(m.src)}" loading="lazy" alt="">`}<figcaption>${esc(m.cap||'')}</figcaption></figure>`).join('')}</div></section>`;
   } else {
    const L=its.filter(i=>i.cat===c.id);
