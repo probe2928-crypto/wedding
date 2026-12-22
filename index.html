@@ -442,12 +442,28 @@ else{const i=$('#pw');setTimeout(()=>i.focus(),200);i.addEventListener('input',(
 /* data */
 const b64d=s=>decodeURIComponent(escape(atob(s.replace(/\n/g,''))));
 const b64e=s=>btoa(unescape(encodeURIComponent(s)));
+function merge3(base,mine,theirs){
+ const eq=(a,b)=>JSON.stringify(a)===JSON.stringify(b),ix=d=>Object.fromEntries(((d&&d.items)||[]).map(x=>[x.id,x]));
+ const B=ix(base),M=ix(mine),out=[],seen=new Set();
+ for(const it of theirs.items||[]){const id=it.id,b=B[id],m=M[id];seen.add(id);
+  if(!m){if(!b)out.push(it);continue}
+  if(!b){out.push(m);continue}
+  const r={};for(const k of new Set([...Object.keys(it),...Object.keys(m),...Object.keys(b)])){const v=eq(m[k],b[k])?it[k]:m[k];if(v!==undefined)r[k]=v}
+  out.push(r)}
+ for(const m of mine.items||[])if(!seen.has(m.id)&&!B[m.id])out.push(m);
+ const r=Object.assign({},theirs,{items:out});
+ for(const k of ['quiz','media'])if(!eq(mine[k],base[k]))r[k]=mine[k];
+ r.updated=mine.updated||theirs.updated;return r}
 async function load(){
  const local=ls.get('wed_data'),dirty=ls.get('wed_dirty')==='1';
  try{const h=token()?{Authorization:'Bearer '+token()}:{};
   const r=await fetch(`https://api.github.com/repos/${repo()}/contents/data.json?t=${Date.now()}`,{headers:h});
   if(r.ok){const j=await r.json();sha=j.sha;const remote=JSON.parse(b64d(j.content));
-   const keep=dirty&&local&&token();DATA=keep?JSON.parse(local):remote;if(!keep){ls.set('wed_data',JSON.stringify(remote));ls.set('wed_dirty','0')}return}}catch(e){}
+   const base=ls.get('wed_base');
+   if(dirty&&local&&base){DATA=merge3(JSON.parse(base),JSON.parse(local),remote);ls.set('wed_base',JSON.stringify(remote));ls.set('wed_data',JSON.stringify(DATA));
+    if(JSON.stringify(DATA)===JSON.stringify(remote))ls.set('wed_dirty','0');else if(token())setTimeout(()=>save('이 기기 수정 합치기'),600)}
+   else{DATA=remote;ls.set('wed_data',JSON.stringify(remote));ls.set('wed_base',JSON.stringify(remote));ls.set('wed_dirty','0')}
+   return}}catch(e){}
  if(local){DATA=JSON.parse(local);return}
  DATA=await (await fetch('data.json?t='+Date.now())).json();
 }
@@ -456,11 +472,12 @@ async function save(msg){
  ls.set('wed_data',JSON.stringify(DATA));ls.set('wed_dirty','1');render(false);
  if(!token()){toast('이 기기에 저장됨 · 왼쪽 아래 ‘공유 저장’을 켜면 둘이 같이 봐요');updSync();return}
  try{
-  if(!sha){const g=await fetch(`https://api.github.com/repos/${repo()}/contents/data.json`,{headers:{Authorization:'Bearer '+token()}});if(g.ok)sha=(await g.json()).sha}
+  const g=await fetch(`https://api.github.com/repos/${repo()}/contents/data.json?t=${Date.now()}`,{headers:{Authorization:'Bearer '+token()}});
+  if(g.ok){const j=await g.json();sha=j.sha;const base=ls.get('wed_base');if(base){DATA=merge3(JSON.parse(base),DATA,JSON.parse(b64d(j.content)));ls.set('wed_data',JSON.stringify(DATA))}}
   const r=await fetch(`https://api.github.com/repos/${repo()}/contents/data.json`,{method:'PUT',headers:{Authorization:'Bearer '+token(),'Content-Type':'application/json'},
    body:JSON.stringify({message:msg||'리스트 수정',content:b64e(JSON.stringify(DATA,null,2)),sha})});
   if(r.status===409||r.status===422){sha=null;toast('방금 다른 쪽에서 수정했어요. 새로고침 후 다시 해주세요');return}
-  if(!r.ok)throw 0;sha=(await r.json()).content.sha;ls.set('wed_dirty','0');toast('저장 완료 · 둘 다 똑같이 보여요');
+  if(!r.ok)throw 0;sha=(await r.json()).content.sha;ls.set('wed_base',JSON.stringify(DATA));ls.set('wed_dirty','0');render(false);toast('저장 완료 · 둘 다 똑같이 보여요');
  }catch(e){toast('공유 저장 실패 · 이 기기에는 저장됨')}
  updSync();
 }
