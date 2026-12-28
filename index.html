@@ -457,7 +457,7 @@ function merge3(base,mine,theirs){
 async function load(){
  const local=ls.get('wed_data'),dirty=ls.get('wed_dirty')==='1';
  try{const h=token()?{Authorization:'Bearer '+token()}:{};
-  const r=await fetch(`https://api.github.com/repos/${repo()}/contents/data.json?t=${Date.now()}`,{headers:h});
+  const r=await fetch(`https://api.github.com/repos/${repo()}/contents/data-v2.json?t=${Date.now()}`,{headers:h});
   if(r.ok){const j=await r.json();sha=j.sha;const remote=JSON.parse(b64d(j.content));
    const base=ls.get('wed_base');
    if(dirty&&local&&base){DATA=merge3(JSON.parse(base),JSON.parse(local),remote);ls.set('wed_base',JSON.stringify(remote));ls.set('wed_data',JSON.stringify(DATA));
@@ -465,7 +465,7 @@ async function load(){
    else{DATA=remote;ls.set('wed_data',JSON.stringify(remote));ls.set('wed_base',JSON.stringify(remote));ls.set('wed_dirty','0')}
    return}}catch(e){}
  if(local){DATA=JSON.parse(local);return}
- DATA=await (await fetch('data.json?t='+Date.now())).json();
+ DATA=await (await fetch('data-v2.json?t='+Date.now())).json();
 }
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&ls.get('wed_dirty')!=='1'&&!document.querySelector('#modal.on'))load().then(()=>render(false)).catch(()=>{})});
 async function save(msg){
@@ -473,9 +473,9 @@ async function save(msg){
  ls.set('wed_data',JSON.stringify(DATA));ls.set('wed_dirty','1');render(false);
  if(!token()){toast('이 기기에 저장됨 · 왼쪽 아래 ‘공유 저장’을 켜면 둘이 같이 봐요');updSync();return}
  try{
-  const g=await fetch(`https://api.github.com/repos/${repo()}/contents/data.json?t=${Date.now()}`,{headers:{Authorization:'Bearer '+token()}});
+  const g=await fetch(`https://api.github.com/repos/${repo()}/contents/data-v2.json?t=${Date.now()}`,{headers:{Authorization:'Bearer '+token()}});
   if(g.ok){const j=await g.json();sha=j.sha;const base=ls.get('wed_base');if(base){DATA=merge3(JSON.parse(base),DATA,JSON.parse(b64d(j.content)));ls.set('wed_data',JSON.stringify(DATA))}}
-  const r=await fetch(`https://api.github.com/repos/${repo()}/contents/data.json`,{method:'PUT',headers:{Authorization:'Bearer '+token(),'Content-Type':'application/json'},
+  const r=await fetch(`https://api.github.com/repos/${repo()}/contents/data-v2.json`,{method:'PUT',headers:{Authorization:'Bearer '+token(),'Content-Type':'application/json'},
    body:JSON.stringify({message:msg||'리스트 수정',content:b64e(JSON.stringify(DATA,null,2)),sha})});
   if(r.status===409||r.status===422){sha=null;toast('방금 다른 쪽에서 수정했어요. 새로고침 후 다시 해주세요');return}
   if(!r.ok)throw 0;sha=(await r.json()).content.sha;ls.set('wed_base',JSON.stringify(DATA));ls.set('wed_dirty','0');render(false);toast('저장 완료 · 둘 다 똑같이 보여요');
