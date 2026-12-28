@@ -467,6 +467,7 @@ async function load(){
  if(local){DATA=JSON.parse(local);return}
  DATA=await (await fetch('data.json?t='+Date.now())).json();
 }
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&ls.get('wed_dirty')!=='1'&&!document.querySelector('#modal.on'))load().then(()=>render(false)).catch(()=>{})});
 async function save(msg){
  DATA.updated=new Date().toLocaleString('ko-KR',{timeZone:'Asia/Seoul'});
  ls.set('wed_data',JSON.stringify(DATA));ls.set('wed_dirty','1');render(false);
